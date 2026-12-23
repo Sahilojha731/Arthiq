@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -6,10 +7,12 @@ import {
   FileSearch,
   Gauge,
   Map,
+  Menu,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   TrendingUp,
+  X,
 } from 'lucide-react';
 import Logo from '../components/Logo';
 import { useAuth } from '../context/AuthContext';
@@ -82,6 +85,7 @@ const STEPS = [
 
 export default function LandingPage() {
   const { isAuthenticated } = useAuth();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
@@ -104,7 +108,7 @@ export default function LandingPage() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="hidden md:flex items-center gap-2.5">
             {isAuthenticated && (
               <Link
                 to="/dashboard"
@@ -127,7 +131,73 @@ export default function LandingPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="md:hidden inline-flex items-center justify-center rounded-xl border border-[#E2E8F0] bg-white p-2 text-[#0F172A] hover:bg-slate-50 transition-colors cursor-pointer"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
+
+        {/* Mobile Hamburger Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-[#E2E8F0] bg-white px-4 py-4 space-y-3">
+            <nav className="flex flex-col space-y-1 text-sm font-medium text-[#475569]">
+              <a
+                href="#features"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-[#0F172A] transition-colors"
+              >
+                Features
+              </a>
+              <a
+                href="#how-it-works"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-[#0F172A] transition-colors"
+              >
+                How It Works
+              </a>
+              <a
+                href="#security"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-[#0F172A] transition-colors"
+              >
+                Privacy
+              </a>
+            </nav>
+
+            <div className="pt-2 border-t border-[#E2E8F0] flex flex-col gap-2">
+              {isAuthenticated && (
+                <Link
+                  to="/dashboard"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="inline-flex items-center justify-center rounded-xl border border-[#E2E8F0] bg-white hover:bg-slate-50 text-[#0F172A] text-sm font-semibold px-4 py-2.5 transition-colors"
+                >
+                  Dashboard
+                </Link>
+              )}
+              <Link
+                to="/login"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex items-center justify-center rounded-xl border border-[#E2E8F0] bg-white hover:bg-slate-50 text-[#0F172A] text-sm font-semibold px-4 py-2.5 transition-colors"
+              >
+                Sign In
+              </Link>
+              <Link
+                to="/signup"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2.5 shadow-sm shadow-blue-600/20 transition-all"
+              >
+                <span>Sign Up</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Hero Section */}
