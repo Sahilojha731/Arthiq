@@ -5,6 +5,8 @@ import { GuestRoute, ProtectedRoute } from './components/ProtectedRoute';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import DashboardPage from './pages/DashboardPage';
+import CreditAssessment from './pages/CreditAssessment';
+import Roadmap from './pages/Roadmap';
 
 export default function App() {
   return (
@@ -47,6 +49,8 @@ export default function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/assessment" element={<CreditAssessment />} />
+            <Route path="/roadmap" element={<Roadmap />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/dashboard" replace />} />

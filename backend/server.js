@@ -4,6 +4,8 @@ const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const { connectDB } = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const creditRoutes = require('./routes/creditRoutes');
+const roadmapRoutes = require('./routes/roadmapRoutes');
 const { csrfProtection } = require('./middleware/authMiddleware');
 
 const PORT = process.env.PORT || 5000;
@@ -44,6 +46,12 @@ app.use('/api', csrfProtection);
 
 // Authentication routes
 app.use('/api/auth', authRoutes);
+
+// Credit assessment & health analysis routes
+app.use('/api/credit', creditRoutes);
+
+// Personalized credit improvement roadmap routes
+app.use('/api/roadmap', roadmapRoutes);
 
 // 404 handler
 app.use((_req, res) => {
