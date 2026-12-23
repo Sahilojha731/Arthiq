@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowRight,
+  Bot,
   CalendarClock,
   Mail,
   Map,
@@ -294,6 +295,31 @@ export default function DashboardPage() {
               )}
             </section>
 
+            {/* AI Credit Assistant Card */}
+            <section className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm shadow-slate-200/50 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="flex items-start gap-3.5">
+                <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#14B8A6] text-white flex items-center justify-center shrink-0">
+                  <Bot className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-bold text-[#0F172A]">
+                    Need help improving your credit health?
+                  </h2>
+                  <p className="mt-1 text-sm text-[#64748B]">
+                    Get personalized guidance from your AI credit assistant.
+                  </p>
+                </div>
+              </div>
+
+              <Link
+                to="/ai-assistant"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 shadow-sm shadow-blue-600/20 transition-all shrink-0"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Ask CreditLift AI</span>
+              </Link>
+            </section>
+
             {/* Upcoming Payments Section */}
             <section className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm shadow-slate-200/50 p-6 sm:p-8 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -389,6 +415,31 @@ export default function DashboardPage() {
                   ))}
                 </div>
               )}
+            </section>
+
+            {/* AI Credit Assistant Card */}
+            <section className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm shadow-slate-200/50 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="flex items-start gap-3.5">
+                <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#14B8A6] text-white flex items-center justify-center shrink-0">
+                  <Bot className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-bold text-[#0F172A]">
+                    Need help improving your credit health?
+                  </h2>
+                  <p className="mt-1 text-sm text-[#64748B]">
+                    Get personalized guidance from your AI credit assistant.
+                  </p>
+                </div>
+              </div>
+
+              <Link
+                to="/ai-assistant"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 shadow-sm shadow-blue-600/20 transition-all shrink-0"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Ask CreditLift AI</span>
+              </Link>
             </section>
           </>
         )}

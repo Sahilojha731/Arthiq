@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { Calculator, CalendarClock, ClipboardList, LayoutDashboard, LogOut, Map } from 'lucide-react';
+import {
+  Bot,
+  Calculator,
+  CalendarClock,
+  ClipboardList,
+  LayoutDashboard,
+  LogOut,
+  Map,
+} from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import Logo from './Logo';
@@ -54,6 +62,10 @@ export default function Navbar() {
               <CalendarClock className="w-4 h-4" />
               <span>Payment Reminders</span>
             </NavLink>
+            <NavLink to="/ai-assistant" className={navLinkClass}>
+              <Bot className="w-4 h-4" />
+              <span>AI Assistant</span>
+            </NavLink>
             <NavLink to="/assessment" className={navLinkClass}>
               <ClipboardList className="w-4 h-4" />
               <span>Assessment</span>
@@ -101,6 +113,10 @@ export default function Navbar() {
         <NavLink to="/reminders" className={navLinkClass}>
           <CalendarClock className="w-4 h-4" />
           <span>Payment Reminders</span>
+        </NavLink>
+        <NavLink to="/ai-assistant" className={navLinkClass}>
+          <Bot className="w-4 h-4" />
+          <span>AI Assistant</span>
         </NavLink>
         <NavLink to="/assessment" className={navLinkClass}>
           <ClipboardList className="w-4 h-4" />
