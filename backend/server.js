@@ -9,6 +9,7 @@ const roadmapRoutes = require('./routes/roadmapRoutes');
 const paymentReminderRoutes = require('./routes/paymentReminderRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const aiRoutes = require('./routes/aiRoutes');
+const creditReportRoutes = require('./routes/creditReportRoutes');
 const { startReminderScheduler } = require('./jobs/reminderScheduler');
 const { csrfProtection } = require('./middleware/authMiddleware');
 
@@ -63,6 +64,9 @@ app.use('/api/notifications', notificationRoutes);
 
 // Gemini AI credit assistant routes
 app.use('/api/ai', aiRoutes);
+
+// AI Credit Report Analyzer routes
+app.use('/api/credit-report', creditReportRoutes);
 
 // 404 handler
 app.use((_req, res) => {

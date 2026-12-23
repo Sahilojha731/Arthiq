@@ -5,6 +5,7 @@ import {
   Calculator,
   CalendarClock,
   ClipboardList,
+  FileSearch,
   LayoutDashboard,
   LogOut,
   Map,
@@ -66,6 +67,10 @@ export default function Navbar() {
               <Bot className="w-4 h-4" />
               <span>AI Assistant</span>
             </NavLink>
+            <NavLink to="/report-analyzer" className={navLinkClass}>
+              <FileSearch className="w-4 h-4" />
+              <span>Report Analyzer</span>
+            </NavLink>
             <NavLink to="/assessment" className={navLinkClass}>
               <ClipboardList className="w-4 h-4" />
               <span>Assessment</span>
@@ -117,6 +122,10 @@ export default function Navbar() {
         <NavLink to="/ai-assistant" className={navLinkClass}>
           <Bot className="w-4 h-4" />
           <span>AI Assistant</span>
+        </NavLink>
+        <NavLink to="/report-analyzer" className={navLinkClass}>
+          <FileSearch className="w-4 h-4" />
+          <span>Report Analyzer</span>
         </NavLink>
         <NavLink to="/assessment" className={navLinkClass}>
           <ClipboardList className="w-4 h-4" />

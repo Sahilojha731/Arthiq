@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Bot,
   CalendarClock,
+  FileSearch,
   Mail,
   Map,
   Plus,
@@ -320,6 +321,31 @@ export default function DashboardPage() {
               </Link>
             </section>
 
+            {/* AI Credit Report Analyzer Card */}
+            <section className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm shadow-slate-200/50 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="flex items-start gap-3.5">
+                <div className="h-10 w-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
+                  <FileSearch className="w-5 h-5 text-[#2563EB]" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-bold text-[#0F172A]">
+                    Is your credit report accurate?
+                  </h2>
+                  <p className="mt-1 text-sm text-[#64748B]">
+                    Analyze your credit report with AI and identify potential inconsistencies.
+                  </p>
+                </div>
+              </div>
+
+              <Link
+                to="/report-analyzer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white hover:bg-slate-50 text-[#0F172A] text-sm font-semibold px-5 py-2.5 transition-colors shrink-0"
+              >
+                <FileSearch className="w-4 h-4 text-[#2563EB]" />
+                <span>Analyze My Report</span>
+              </Link>
+            </section>
+
             {/* Upcoming Payments Section */}
             <section className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm shadow-slate-200/50 p-6 sm:p-8 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -439,6 +465,31 @@ export default function DashboardPage() {
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Ask CreditLift AI</span>
+              </Link>
+            </section>
+
+            {/* AI Credit Report Analyzer Card */}
+            <section className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm shadow-slate-200/50 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="flex items-start gap-3.5">
+                <div className="h-10 w-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
+                  <FileSearch className="w-5 h-5 text-[#2563EB]" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-bold text-[#0F172A]">
+                    Is your credit report accurate?
+                  </h2>
+                  <p className="mt-1 text-sm text-[#64748B]">
+                    Analyze your credit report with AI and identify potential inconsistencies.
+                  </p>
+                </div>
+              </div>
+
+              <Link
+                to="/report-analyzer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white hover:bg-slate-50 text-[#0F172A] text-sm font-semibold px-5 py-2.5 transition-colors shrink-0"
+              >
+                <FileSearch className="w-4 h-4 text-[#2563EB]" />
+                <span>Analyze My Report</span>
               </Link>
             </section>
           </>
