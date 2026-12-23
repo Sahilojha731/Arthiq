@@ -6,6 +6,9 @@ const { connectDB } = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const creditRoutes = require('./routes/creditRoutes');
 const roadmapRoutes = require('./routes/roadmapRoutes');
+const paymentReminderRoutes = require('./routes/paymentReminderRoutes');
+const notificationRoutes = require('./routes/notificationRoutes');
+const { startReminderScheduler } = require('./jobs/reminderScheduler');
 const { csrfProtection } = require('./middleware/authMiddleware');
 
 const PORT = process.env.PORT || 5000;
@@ -53,6 +56,10 @@ app.use('/api/credit', creditRoutes);
 // Personalized credit improvement roadmap routes
 app.use('/api/roadmap', roadmapRoutes);
 
+// Payment reminders & in-app notification routes
+app.use('/api/reminders', paymentReminderRoutes);
+app.use('/api/notifications', notificationRoutes);
+
 // 404 handler
 app.use((_req, res) => {
   res.status(404).json({
@@ -73,6 +80,7 @@ app.use((err, _req, res, _next) => {
 const startServer = async () => {
   try {
     await connectDB();
+    startReminderScheduler();
     app.listen(PORT, () => {
       console.log(`CreditLift server running on port ${PORT} (${process.env.NODE_ENV || 'development'})`);
     });

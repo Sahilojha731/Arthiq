@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { ClipboardList, LayoutDashboard, LogOut, Map } from 'lucide-react';
+import { Calculator, CalendarClock, ClipboardList, LayoutDashboard, LogOut, Map } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import Logo from './Logo';
+import NotificationPanel from './NotificationPanel';
 
 export default function Navbar() {
   const navigate = useNavigate();
@@ -45,6 +46,14 @@ export default function Navbar() {
               <Map className="w-4 h-4" />
               <span>Roadmap</span>
             </NavLink>
+            <NavLink to="/simulator" className={navLinkClass}>
+              <Calculator className="w-4 h-4" />
+              <span>Utilization Simulator</span>
+            </NavLink>
+            <NavLink to="/reminders" className={navLinkClass}>
+              <CalendarClock className="w-4 h-4" />
+              <span>Payment Reminders</span>
+            </NavLink>
             <NavLink to="/assessment" className={navLinkClass}>
               <ClipboardList className="w-4 h-4" />
               <span>Assessment</span>
@@ -53,6 +62,8 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
+          <NotificationPanel />
+
           <div className="hidden sm:flex items-center gap-2 text-sm text-[#64748B]">
             <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
             <span className="font-medium text-[#0F172A]">{user?.name}</span>
@@ -82,6 +93,14 @@ export default function Navbar() {
         <NavLink to="/roadmap" className={navLinkClass}>
           <Map className="w-4 h-4" />
           <span>Roadmap</span>
+        </NavLink>
+        <NavLink to="/simulator" className={navLinkClass}>
+          <Calculator className="w-4 h-4" />
+          <span>Utilization Simulator</span>
+        </NavLink>
+        <NavLink to="/reminders" className={navLinkClass}>
+          <CalendarClock className="w-4 h-4" />
+          <span>Payment Reminders</span>
         </NavLink>
         <NavLink to="/assessment" className={navLinkClass}>
           <ClipboardList className="w-4 h-4" />

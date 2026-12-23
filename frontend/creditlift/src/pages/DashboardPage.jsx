@@ -1,12 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Mail, Map, RefreshCw, ShieldCheck, Sparkles, UserCheck } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowRight,
+  CalendarClock,
+  Mail,
+  Map,
+  Plus,
+  RefreshCw,
+  ShieldCheck,
+  Sparkles,
+  UserCheck,
+} from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
 import CreditProfileCard from '../components/CreditProfileCard';
 import CreditHealthCards from '../components/CreditHealthCards';
+import { formatINR } from '../utils/utilizationSimulator';
 
 export default function DashboardPage() {
   const navigate = useNavigate();
@@ -16,12 +28,24 @@ export default function DashboardPage() {
   const [analysis, setAnalysis] = useState(null);
   const [roadmapProgress, setRoadmapProgress] = useState(null);
   const [roadmapExists, setRoadmapExists] = useState(false);
+  const [upcomingReminders, setUpcomingReminders] = useState([]);
+  const [overdueCount, setOverdueCount] = useState(0);
+  const [totalRemindersCount, setTotalRemindersCount] = useState(0);
   const [loadingCredit, setLoadingCredit] = useState(true);
   const [creditError, setCreditError] = useState('');
   const [isGeneratingRoadmap, setIsGeneratingRoadmap] = useState(false);
 
   const fetchCreditData = useCallback(async () => {
-    const { data: profileRes } = await api.get('/credit/profile');
+    const [{ data: profileRes }, { data: remindersRes }, { data: summaryRes }] = await Promise.all([
+      api.get('/credit/profile'),
+      api.get('/reminders?status=All'),
+      api.get('/reminders/summary'),
+    ]);
+
+    const allReminders = remindersRes.reminders || [];
+    const upcoming = allReminders.filter((r) => r.status === 'Upcoming').slice(0, 3);
+    const overdue = summaryRes.summary?.totalOverduePayments || 0;
+
     if (profileRes.exists && profileRes.profile) {
       const [{ data: analysisRes }, { data: progressRes }] = await Promise.all([
         api.get('/credit/analysis'),
@@ -32,6 +56,9 @@ export default function DashboardPage() {
         analysis: analysisRes.analysis || null,
         roadmapExists: Boolean(progressRes.exists),
         roadmapProgress: progressRes.progress || null,
+        upcomingReminders: upcoming,
+        overdueCount: overdue,
+        totalRemindersCount: allReminders.length,
       };
     }
     return {
@@ -39,6 +66,9 @@ export default function DashboardPage() {
       analysis: null,
       roadmapExists: false,
       roadmapProgress: null,
+      upcomingReminders: upcoming,
+      overdueCount: overdue,
+      totalRemindersCount: allReminders.length,
     };
   }, []);
 
@@ -51,6 +81,9 @@ export default function DashboardPage() {
         setAnalysis(result.analysis);
         setRoadmapExists(result.roadmapExists);
         setRoadmapProgress(result.roadmapProgress);
+        setUpcomingReminders(result.upcomingReminders);
+        setOverdueCount(result.overdueCount);
+        setTotalRemindersCount(result.totalRemindersCount);
         setCreditError('');
       })
       .catch((error) => {
@@ -77,6 +110,9 @@ export default function DashboardPage() {
       setAnalysis(result.analysis);
       setRoadmapExists(result.roadmapExists);
       setRoadmapProgress(result.roadmapProgress);
+      setUpcomingReminders(result.upcomingReminders);
+      setOverdueCount(result.overdueCount);
+      setTotalRemindersCount(result.totalRemindersCount);
     } catch (error) {
       setCreditError(
         error.response?.data?.message || 'Unable to load your credit health overview right now.'
@@ -254,6 +290,103 @@ export default function DashboardPage() {
                       style={{ width: `${roadmapProgress.completionPercentage}%` }}
                     />
                   </div>
+                </div>
+              )}
+            </section>
+
+            {/* Upcoming Payments Section */}
+            <section className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm shadow-slate-200/50 p-6 sm:p-8 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
+                    <CalendarClock className="w-5 h-5 text-[#2563EB]" />
+                  </div>
+                  <div>
+                    <h2 className="text-lg font-bold text-[#0F172A]">Upcoming Payments</h2>
+                    <p className="text-xs text-[#64748B]">
+                      Your next scheduled credit card bills and loan EMIs
+                    </p>
+                  </div>
+                </div>
+
+                {totalRemindersCount > 0 && (
+                  <Link
+                    to="/reminders"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white hover:bg-slate-50 text-[#0F172A] text-sm font-semibold px-4 py-2 transition-colors shrink-0"
+                  >
+                    <span>View All Payments</span>
+                    <ArrowRight className="w-4 h-4 text-[#2563EB]" />
+                  </Link>
+                )}
+              </div>
+
+              {overdueCount > 0 && (
+                <div className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5 text-sm text-[#EF4444] font-medium">
+                    <AlertTriangle className="w-4 h-4 shrink-0" />
+                    <span>
+                      You have {overdueCount} overdue payment{overdueCount === 1 ? '' : 's'}.
+                    </span>
+                  </div>
+                  <Link
+                    to="/reminders"
+                    className="text-xs font-semibold text-[#EF4444] hover:underline shrink-0"
+                  >
+                    Review now
+                  </Link>
+                </div>
+              )}
+
+              {totalRemindersCount === 0 ? (
+                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 text-center">
+                  <p className="text-sm font-medium text-[#64748B]">No payment reminders yet.</p>
+                  <Link
+                    to="/reminders"
+                    className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 shadow-sm shadow-blue-600/20"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>Add Your First Reminder</span>
+                  </Link>
+                </div>
+              ) : upcomingReminders.length === 0 ? (
+                <p className="text-sm text-[#64748B]">
+                  No upcoming payments scheduled.{' '}
+                  <Link to="/reminders" className="text-[#2563EB] font-semibold hover:underline">
+                    Manage reminders
+                  </Link>
+                </p>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {upcomingReminders.map((rem) => (
+                    <div
+                      key={rem._id}
+                      className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 flex flex-col justify-between gap-2"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-medium text-[#64748B]">
+                            {rem.paymentType === 'CreditCard' ? 'Credit Card Bill' : 'Loan EMI'}
+                          </span>
+                          <span className="inline-flex items-center rounded-full bg-blue-50 border border-blue-200 px-2 py-0.5 text-[11px] font-semibold text-[#2563EB]">
+                            {rem.status}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-sm font-bold text-[#0F172A] truncate">
+                          {rem.title}
+                        </p>
+                      </div>
+                      <div className="flex items-center justify-between pt-2 border-t border-[#E2E8F0] text-xs">
+                        <span className="font-bold text-[#0F172A]">{formatINR(rem.amount)}</span>
+                        <span className="text-[#64748B]">
+                          {new Date(rem.dueDate).toLocaleDateString('en-IN', {
+                            timeZone: 'UTC',
+                            month: 'short',
+                            day: 'numeric',
+                          })}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               )}
             </section>

@@ -7,6 +7,8 @@ import SignupPage from './pages/SignupPage';
 import DashboardPage from './pages/DashboardPage';
 import CreditAssessment from './pages/CreditAssessment';
 import Roadmap from './pages/Roadmap';
+import CreditUtilizationSimulator from './pages/CreditUtilizationSimulator';
+import PaymentReminders from './pages/PaymentReminders';
 
 export default function App() {
   return (
@@ -51,6 +53,8 @@ export default function App() {
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/assessment" element={<CreditAssessment />} />
             <Route path="/roadmap" element={<Roadmap />} />
+            <Route path="/simulator" element={<CreditUtilizationSimulator />} />
+            <Route path="/reminders" element={<PaymentReminders />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
