@@ -17,13 +17,13 @@ export default function Logo({ showTagline = false, size = 'md' }) {
           strokeLinejoin="round"
           aria-hidden="true"
         >
-          <path d="M3 17l6-6 4 4 8-8" />
-          <path d="M17 7h4v4" />
+          <path d="M12 3L4 20h3.5l1.6-3.5h5.8L16.5 20H20L12 3z" />
+          <path d="M10.2 13.5L12 9.2l1.8 4.3h-3.6z" />
         </svg>
       </div>
       <div className="text-left">
         <span className={`${textSize} font-bold tracking-tight text-[#0F172A] block leading-none`}>
-          Credit<span className="text-[#2563EB]">Lift</span>
+          Arth<span className="text-[#2563EB]">iq</span>
         </span>
         {showTagline && (
           <span className="text-xs text-[#64748B] mt-1 block">

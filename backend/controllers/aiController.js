@@ -48,7 +48,7 @@ const validateChatPayload = (body = {}) => {
 };
 
 /**
- * @desc    Chat with CreditLift AI using authenticated user's MongoDB context
+ * @desc    Chat with Arthiq AI using authenticated user's MongoDB context
  * @route   POST /api/ai/chat
  * @access  Private
  */

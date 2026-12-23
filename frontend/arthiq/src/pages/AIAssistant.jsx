@@ -17,7 +17,7 @@ const WELCOME_MESSAGE = {
   id: 'welcome',
   role: 'assistant',
   content:
-    "Hi! I'm CreditLift AI, your personal credit education assistant. Ask me anything about your credit profile, credit utilization, EMIs, or repayment strategies.",
+    "Hi! I'm Arthiq AI, your personal credit education assistant. Ask me anything about your credit profile, credit utilization, EMIs, or repayment strategies.",
 };
 
 export default function AIAssistant() {
@@ -69,7 +69,7 @@ export default function AIAssistant() {
     } catch (err) {
       const errMsg =
         err.response?.data?.message ||
-        'Unable to reach CreditLift AI right now. Please try again.';
+        'Unable to reach Arthiq AI right now. Please try again.';
       setError(errMsg);
       toast.error(errMsg);
     } finally {
@@ -108,7 +108,7 @@ export default function AIAssistant() {
               Powered by Google Gemini
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
-              CreditLift AI Assistant
+              Arthiq AI Assistant
             </h1>
             <p className="mt-1 text-sm text-[#64748B]">
               Your personal guide to better credit health.
@@ -130,7 +130,7 @@ export default function AIAssistant() {
         <div className="rounded-xl bg-blue-50/70 border border-blue-100 px-4 py-2.5 flex items-start gap-2.5 text-xs text-[#475569]">
           <Info className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
           <p className="leading-relaxed">
-            CreditLift AI provides educational guidance based on your saved profile. Never share
+            Arthiq AI provides educational guidance based on your saved profile. Never share
             passwords, OTPs, CVVs, or full card numbers.
           </p>
         </div>
@@ -178,7 +178,7 @@ export default function AIAssistant() {
                 </div>
                 <div className="bg-white border border-[#E2E8F0] rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-[#64748B] flex items-center gap-2 shadow-xs">
                   <span className="h-3.5 w-3.5 rounded-full border-2 border-[#E2E8F0] border-t-[#2563EB] animate-spin" />
-                  <span>CreditLift AI is thinking...</span>
+                  <span>Arthiq AI is thinking...</span>
                 </div>
               </div>
             )}

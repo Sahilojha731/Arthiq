@@ -279,7 +279,7 @@ export default function CreditReportAnalyzer() {
       y += 16;
     }
 
-    doc.save('creditlift-dispute-letter-draft.pdf');
+    doc.save('arthiq-dispute-letter-draft.pdf');
     toast.success('Dispute letter downloaded as PDF.');
   };
 

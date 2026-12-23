@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import Logo from '../components/Logo';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const REMEMBERED_EMAIL_KEY = 'creditlift_remembered_email';
+const REMEMBERED_EMAIL_KEY = 'arthiq_remembered_email';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -59,7 +59,7 @@ export default function LoginPage() {
       }
 
       await login({ email: normalizedEmail, password });
-      toast.success('Welcome back to CreditLift!');
+      toast.success('Welcome back to Arthiq!');
       navigate('/dashboard', { replace: true });
     } catch (error) {
       const message = error.message || 'Invalid email or password.';

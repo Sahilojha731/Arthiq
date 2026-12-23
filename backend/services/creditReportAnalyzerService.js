@@ -1,7 +1,7 @@
 const { GoogleGenAI, Type } = require('@google/genai');
 const { SEVERITY_VALUES, CONFIDENCE_VALUES } = require('../models/CreditReportAnalysis');
 
-const ANALYZER_SYSTEM_INSTRUCTION = `You are CreditLift AI Credit Report Analyzer, an educational credit report review assistant.
+const ANALYZER_SYSTEM_INSTRUCTION = `You are Arthiq AI Credit Report Analyzer, an educational credit report review assistant.
 
 Examine the provided masked credit report text and identify ONLY potential inconsistencies, discrepancies, or items worth verifying across:
 A. Duplicate accounts (compare lender names, account types, opening dates, and masked identifiers; do NOT flag similar accounts without supporting evidence)
@@ -84,7 +84,7 @@ const getGeminiClient = () => {
 
   if (!apiKey || apiKey === 'your_actual_key_here' || apiKey === 'your_gemini_api_key_here') {
     throw makeAppError(
-      'CreditLift AI is not configured yet. Please set a valid Gemini API key on the server.',
+      'Arthiq AI is not configured yet. Please set a valid Gemini API key on the server.',
       503
     );
   }
@@ -116,7 +116,7 @@ const callGeminiWithRetry = async ({ ai, model, contents, config }) => {
 
       if (statusCode === 429 || msg.includes('RESOURCE_EXHAUSTED') || msg.includes('quota')) {
         throw makeAppError(
-          'CreditLift AI is temporarily busy due to rate limits. Please wait a moment and try again.',
+          'Arthiq AI is temporarily busy due to rate limits. Please wait a moment and try again.',
           429
         );
       }
@@ -128,7 +128,7 @@ const callGeminiWithRetry = async ({ ai, model, contents, config }) => {
 
       if (statusCode === 503 || msg.includes('UNAVAILABLE')) {
         throw makeAppError(
-          'CreditLift AI is currently experiencing high demand. Please try again in a moment.',
+          'Arthiq AI is currently experiencing high demand. Please try again in a moment.',
           503
         );
       }

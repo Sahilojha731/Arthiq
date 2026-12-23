@@ -102,7 +102,7 @@ export default function SignupPage() {
         email: email.trim().toLowerCase(),
         password,
       });
-      toast.success('Account created! Welcome to CreditLift.');
+      toast.success('Account created! Welcome to Arthiq.');
       navigate('/dashboard', { replace: true });
     } catch (error) {
       const message = error.message || 'Unable to create account. Please try again.';

@@ -43,7 +43,7 @@ app.use(cookieParser());
 
 // Health check endpoint
 app.get('/api/health', (_req, res) => {
-  res.status(200).json({ status: 'ok', service: 'creditlift-api' });
+  res.status(200).json({ status: 'ok', service: 'arthiq-api' });
 });
 
 // CSRF protection for state-changing API requests
@@ -92,11 +92,11 @@ const startServer = async () => {
     await connectDB();
     startReminderScheduler();
     const server = app.listen(PORT, () => {
-      console.log(`CreditLift server running on port ${PORT} (${process.env.NODE_ENV || 'development'})`);
+      console.log(`Arthiq server running on port ${PORT} (${process.env.NODE_ENV || 'development'})`);
     });
 
     const shutdown = (signal) => {
-      console.log(`Received ${signal}. Closing CreditLift server...`);
+      console.log(`Received ${signal}. Closing Arthiq server...`);
       server.close(async () => {
         await mongoose.connection.close().catch(() => {});
         process.exit(0);

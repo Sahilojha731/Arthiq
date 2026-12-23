@@ -1,6 +1,6 @@
 const { GoogleGenAI } = require('@google/genai');
 
-const SYSTEM_ROLE_INSTRUCTIONS = `You are CreditLift AI, a friendly and knowledgeable credit education assistant.
+const SYSTEM_ROLE_INSTRUCTIONS = `You are Arthiq AI, a friendly and knowledgeable credit education assistant.
 
 Your purpose is to help users understand credit scores, credit reports, credit utilization, repayment behaviour, loans, EMIs and responsible credit management.
 
@@ -126,7 +126,7 @@ const generateAIChatResponse = async ({ message, history = [], contextData }) =>
 
   if (!apiKey || apiKey === 'your_actual_key_here' || apiKey === 'your_gemini_api_key_here') {
     throw makeAppError(
-      'CreditLift AI is not configured yet. Please set a valid Gemini API key on the server.',
+      'Arthiq AI is not configured yet. Please set a valid Gemini API key on the server.',
       503
     );
   }
@@ -195,7 +195,7 @@ ${JSON.stringify(contextData, null, 2)}
 
       if (statusCode === 429 || msg.includes('RESOURCE_EXHAUSTED') || msg.includes('quota')) {
         throw makeAppError(
-          'CreditLift AI is temporarily busy due to rate limits. Please wait a moment and try again.',
+          'Arthiq AI is temporarily busy due to rate limits. Please wait a moment and try again.',
           429
         );
       }
@@ -207,14 +207,14 @@ ${JSON.stringify(contextData, null, 2)}
 
       if (statusCode === 503 || msg.includes('UNAVAILABLE')) {
         throw makeAppError(
-          'CreditLift AI is currently experiencing high demand. Please try again in a moment.',
+          'Arthiq AI is currently experiencing high demand. Please try again in a moment.',
           503
         );
       }
 
       console.error('Gemini API error:', msg);
       throw makeAppError(
-        'Unable to get a response from CreditLift AI right now. Please try again.',
+        'Unable to get a response from Arthiq AI right now. Please try again.',
         502
       );
     }
